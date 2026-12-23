@@ -1715,6 +1715,27 @@
         "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       }
     },
+    "/api/v1/kyc/file": {
+      "get": {
+        "operationId": "KycFileController_file",
+        "parameters": [
+          {
+            "name": "t",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "description": "\n\n🔒 **Access:** Public — no authentication required."
+      }
+    },
     "/api/v1/chats/admin/all": {
       "get": {
         "operationId": "ChatController_getAllConversations",
@@ -2109,6 +2130,177 @@
           }
         ],
         "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+      }
+    },
+    "/api/v1/upload/image": {
+      "post": {
+        "operationId": "UploadController_uploadImage",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "upload"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+      }
+    },
+    "/api/v1/upload/profile-image": {
+      "post": {
+        "operationId": "UploadController_uploadProfileImage",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "upload"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+      }
+    },
+    "/api/v1/upload/document": {
+      "post": {
+        "operationId": "UploadController_uploadDocument",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "upload"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+      }
+    },
+    "/api/v1/upload/chat-attachment": {
+      "post": {
+        "operationId": "UploadController_uploadChatAttachment",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "upload"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+      }
+    },
+    "/api/v1/upload/voice-note": {
+      "post": {
+        "operationId": "UploadController_uploadVoiceNote",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "upload"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+      }
+    },
+    "/api/v1/upload/kyc": {
+      "post": {
+        "operationId": "UploadController_uploadKyc",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "upload"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+      }
+    },
+    "/api/v1/upload/video": {
+      "post": {
+        "operationId": "UploadController_uploadVideo",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "upload",
+          "admin"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
+      }
+    },
+    "/api/v1/upload/{key}": {
+      "delete": {
+        "operationId": "UploadController_deleteFile",
+        "parameters": [
+          {
+            "name": "key",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "upload",
+          "admin"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       }
     },
     "/api/v1/wallet": {
@@ -4527,177 +4719,6 @@
           }
         },
         "tags": [
-          "admin"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
-      }
-    },
-    "/api/v1/upload/image": {
-      "post": {
-        "operationId": "UploadController_uploadImage",
-        "parameters": [],
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "upload"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
-      }
-    },
-    "/api/v1/upload/profile-image": {
-      "post": {
-        "operationId": "UploadController_uploadProfileImage",
-        "parameters": [],
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "upload"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
-      }
-    },
-    "/api/v1/upload/document": {
-      "post": {
-        "operationId": "UploadController_uploadDocument",
-        "parameters": [],
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "upload"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
-      }
-    },
-    "/api/v1/upload/chat-attachment": {
-      "post": {
-        "operationId": "UploadController_uploadChatAttachment",
-        "parameters": [],
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "upload"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
-      }
-    },
-    "/api/v1/upload/voice-note": {
-      "post": {
-        "operationId": "UploadController_uploadVoiceNote",
-        "parameters": [],
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "upload"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
-      }
-    },
-    "/api/v1/upload/kyc": {
-      "post": {
-        "operationId": "UploadController_uploadKyc",
-        "parameters": [],
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "upload"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
-      }
-    },
-    "/api/v1/upload/video": {
-      "post": {
-        "operationId": "UploadController_uploadVideo",
-        "parameters": [],
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "upload",
-          "admin"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
-      }
-    },
-    "/api/v1/upload/{key}": {
-      "delete": {
-        "operationId": "UploadController_deleteFile",
-        "parameters": [
-          {
-            "name": "key",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "upload",
           "admin"
         ],
         "security": [
