@@ -112,6 +112,27 @@
         ]
       }
     },
+    "/api/v1/auth/logout-all": {
+      "post": {
+        "operationId": "AuthController_logoutAll",
+        "summary": "",
+        "description": "POST /auth/logout-all — ends every session of the caller on every device.\n\n🔒 **Access:** Requires authentication — any signed-in user.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/auth/refresh": {
       "post": {
         "operationId": "AuthController_refresh",
@@ -12068,6 +12089,10 @@
           "id": {
             "type": "string"
           },
+          "tokenVersion": {
+            "type": "number",
+            "description": "Bumped to end every session of this user at once (logout-all, phone change,\naccount deletion). Tokens carry the value they were issued with (\"tv\") and are\nrejected when it no longer matches. Never returned by queries by default."
+          },
           "name": {
             "type": "string"
           },
@@ -12177,6 +12202,7 @@
         },
         "required": [
           "id",
+          "tokenVersion",
           "name",
           "phoneNumber",
           "email",
