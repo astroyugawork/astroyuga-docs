@@ -4983,6 +4983,48 @@
         ]
       }
     },
+    "/api/v1/kundli/places/reverse": {
+      "get": {
+        "operationId": "KundliController_reversePlace",
+        "summary": "",
+        "description": "Name the place at a point (used for \"use my current location\"); null when there is none.\n\n🔒 **Access:** Public — no authentication required.",
+        "parameters": [
+          {
+            "name": "lat",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": -90,
+              "maximum": 90,
+              "type": "number"
+            }
+          },
+          {
+            "name": "lng",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": -180,
+              "maximum": 180,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "kundli"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/kundli/settings": {
       "get": {
         "operationId": "KundliController_getSettings",
