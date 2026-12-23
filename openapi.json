@@ -136,6 +136,27 @@
         ]
       }
     },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "summary": "",
+        "description": "POST /auth/logout { refreshToken } — ends this device's session; always 200.\n\n🔒 **Access:** Public — no authentication required.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/auth/logout-all": {
       "post": {
         "operationId": "AuthController_logoutAll",
