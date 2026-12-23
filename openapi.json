@@ -25,6 +25,27 @@
         "description": "\n\n🔒 **Access:** Public — no authentication required."
       }
     },
+    "/api/v1/metrics": {
+      "get": {
+        "operationId": "MetricsController_metrics",
+        "parameters": [
+          {
+            "name": "authorization",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "description": "\n\n🔒 **Access:** Public — no authentication required."
+      }
+    },
     "/api/v1/auth/send-otp": {
       "post": {
         "operationId": "AuthController_sendOtp",
