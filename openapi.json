@@ -1,6 +1,30 @@
 {
   "openapi": "3.0.0",
   "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "HealthController_live",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "description": "\n\n🔒 **Access:** Public — no authentication required."
+      }
+    },
+    "/api/v1/health/ready": {
+      "get": {
+        "operationId": "HealthController_ready",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "description": "\n\n🔒 **Access:** Public — no authentication required."
+      }
+    },
     "/api/v1/auth/send-otp": {
       "post": {
         "operationId": "AuthController_sendOtp",
@@ -96,6 +120,27 @@
         "operationId": "AuthController_verifyPhone",
         "summary": "",
         "description": "Attach + verify a phone number for the logged-in user (e.g. Google signups\nwho have a `g_…` placeholder). Same OTP as login — request via /send-otp.\n\n🔒 **Access:** Requires authentication — any signed-in user.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "summary": "",
+        "description": "POST /auth/logout { refreshToken } — ends this device's session; always 200.\n\n🔒 **Access:** Public — no authentication required.",
         "parameters": [],
         "responses": {
           "200": {
