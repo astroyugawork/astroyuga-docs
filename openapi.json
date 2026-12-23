@@ -10848,7 +10848,8 @@
         },
         "required": [
           "receiverId",
-          "type"
+          "type",
+          "orderId"
         ]
       },
       "GenerateKundliDto": {
