@@ -3908,6 +3908,34 @@
         "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       }
     },
+    "/api/v1/admin/reconciliation/run": {
+      "post": {
+        "operationId": "ReconciliationController_run",
+        "summary": "",
+        "description": "Runs the money checks now and returns the report. Read-only; the daily job does the same thing.\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN.",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/reviews": {
       "post": {
         "operationId": "ReviewController_create",
