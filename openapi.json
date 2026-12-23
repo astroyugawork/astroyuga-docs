@@ -2202,6 +2202,16 @@
       "post": {
         "operationId": "WalletController_requestWithdrawal",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WithdrawDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": ""
@@ -2215,7 +2225,7 @@
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        "description": "\n\n🔒 **Access:** Requires role — ASTROLOGER."
       }
     },
     "/api/v1/wallet/pending-payout": {
@@ -2936,7 +2946,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3035,7 +3052,14 @@
         },
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3094,7 +3118,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -10459,6 +10490,22 @@
           "userIds",
           "title",
           "message"
+        ]
+      },
+      "WithdrawDto": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "bankAccountId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount"
         ]
       },
       "UpsertBankAccountDto": {
