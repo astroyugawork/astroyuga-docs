@@ -4714,16 +4714,6 @@
         "summary": "",
         "description": "Scan date range for planet sign-change events (Rashi Parivartan / transits)\n\n🔒 **Access:** Public — no authentication required.",
         "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ScanTransitsDto"
-              }
-            }
-          }
-        },
         "responses": {
           "201": {
             "description": ""
@@ -4745,16 +4735,6 @@
         "summary": "",
         "description": "Find the start and end time of a planet's current Nakshatra/Sign around a reference date\n\n🔒 **Access:** Public — no authentication required.",
         "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AnalyzeTransitDto"
-              }
-            }
-          }
-        },
         "responses": {
           "201": {
             "description": "",
@@ -9168,15 +9148,14 @@
           }
         },
         "tags": [
-          "predictions",
-          "admin"
+          "predictions"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
+        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
       },
       "get": {
         "operationId": "PredictionController_findAll",
@@ -9214,15 +9193,14 @@
           }
         },
         "tags": [
-          "predictions",
-          "admin"
+          "predictions"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN, ASTROLOGER."
+        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
       }
     },
     "/api/v1/predictions/match": {
@@ -9235,15 +9213,14 @@
           }
         },
         "tags": [
-          "predictions",
-          "admin"
+          "predictions"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN, ASTROLOGER."
+        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
       }
     },
     "/api/v1/predictions/{id}": {
@@ -9272,15 +9249,14 @@
           }
         },
         "tags": [
-          "predictions",
-          "admin"
+          "predictions"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN, ASTROLOGER."
+        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
       },
       "patch": {
         "operationId": "PredictionController_update",
@@ -9317,15 +9293,14 @@
           }
         },
         "tags": [
-          "predictions",
-          "admin"
+          "predictions"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
+        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
       },
       "delete": {
         "operationId": "PredictionController_remove",
@@ -9345,15 +9320,14 @@
           }
         },
         "tags": [
-          "predictions",
-          "admin"
+          "predictions"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
+        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
       }
     },
     "/api/v1/remedy-tracking/preview": {
@@ -11079,113 +11053,6 @@
           "degreeGap",
           "startDate",
           "endDate",
-          "lat",
-          "lng",
-          "place"
-        ]
-      },
-      "ScanTransitsDto": {
-        "type": "object",
-        "properties": {
-          "startDate": {
-            "type": "string",
-            "maxLength": 40
-          },
-          "endDate": {
-            "type": "string",
-            "maxLength": 40
-          },
-          "startTime": {
-            "type": "string",
-            "pattern": "/^\\d{2}:\\d{2}(:\\d{2})?$/"
-          },
-          "endTime": {
-            "type": "string",
-            "pattern": "/^\\d{2}:\\d{2}(:\\d{2})?$/"
-          },
-          "planets": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "maxLength": 20
-            }
-          },
-          "transitType": {
-            "type": "string",
-            "enum": [
-              "sign",
-              "nakshatra"
-            ]
-          },
-          "lat": {
-            "type": "number",
-            "minimum": -90,
-            "maximum": 90
-          },
-          "lng": {
-            "type": "number",
-            "minimum": -180,
-            "maximum": 180
-          },
-          "place": {
-            "type": "string",
-            "maxLength": 200
-          },
-          "timezoneOffset": {
-            "type": "number",
-            "minimum": -14,
-            "maximum": 14
-          }
-        },
-        "required": [
-          "startDate",
-          "endDate",
-          "lat",
-          "lng",
-          "place"
-        ]
-      },
-      "AnalyzeTransitDto": {
-        "type": "object",
-        "properties": {
-          "date": {
-            "type": "string",
-            "maxLength": 40
-          },
-          "planet": {
-            "type": "string",
-            "maxLength": 20
-          },
-          "transitType": {
-            "type": "string",
-            "enum": [
-              "sign",
-              "nakshatra"
-            ]
-          },
-          "lat": {
-            "type": "number",
-            "minimum": -90,
-            "maximum": 90
-          },
-          "lng": {
-            "type": "number",
-            "minimum": -180,
-            "maximum": 180
-          },
-          "place": {
-            "type": "string",
-            "maxLength": 200
-          },
-          "timezoneOffset": {
-            "type": "number",
-            "minimum": -14,
-            "maximum": 14
-          }
-        },
-        "required": [
-          "date",
-          "planet",
           "lat",
           "lng",
           "place"
