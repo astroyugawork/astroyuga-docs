@@ -12277,6 +12277,16 @@
             "type": "number",
             "description": "Bumped to end every session of this user at once (logout-all, phone change,\naccount deletion). Tokens carry the value they were issued with (\"tv\") and are\nrejected when it no longer matches. Never returned by queries by default."
           },
+          "failedLoginAttempts": {
+            "type": "number",
+            "description": "Wrong-password count for the email login. Reset by a correct password or when a lockout starts.\nNever returned by queries by default."
+          },
+          "loginLockedUntil": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true,
+            "description": "While in the future, the email login refuses this account even with the right password."
+          },
           "name": {
             "type": "string"
           },
@@ -12387,6 +12397,8 @@
         "required": [
           "id",
           "tokenVersion",
+          "failedLoginAttempts",
+          "loginLockedUntil",
           "name",
           "phoneNumber",
           "email",
