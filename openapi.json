@@ -9186,14 +9186,15 @@
           }
         },
         "tags": [
-          "research"
+          "research",
+          "admin"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       },
       "get": {
         "operationId": "ResearchController_findAll",
@@ -9214,14 +9215,15 @@
           }
         },
         "tags": [
-          "research"
+          "research",
+          "admin"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       }
     },
     "/api/v1/research/notes/{id}": {
@@ -9250,14 +9252,15 @@
           }
         },
         "tags": [
-          "research"
+          "research",
+          "admin"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       },
       "patch": {
         "operationId": "ResearchController_update",
@@ -9294,14 +9297,15 @@
           }
         },
         "tags": [
-          "research"
+          "research",
+          "admin"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       },
       "delete": {
         "operationId": "ResearchController_remove",
@@ -9321,14 +9325,15 @@
           }
         },
         "tags": [
-          "research"
+          "research",
+          "admin"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       }
     },
     "/api/v1/predictions": {
@@ -9566,14 +9571,15 @@
           }
         },
         "tags": [
-          "remedy-tracking"
+          "remedy-tracking",
+          "admin"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       }
     },
     "/api/v1/remedy-tracking/suggestions": {
@@ -9605,14 +9611,15 @@
           }
         },
         "tags": [
-          "remedy-tracking"
+          "remedy-tracking",
+          "admin"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       }
     },
     "/api/v1/remedy-tracking/assignments": {
@@ -9642,14 +9649,15 @@
           }
         },
         "tags": [
-          "remedy-tracking"
+          "remedy-tracking",
+          "admin"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       },
       "get": {
         "operationId": "RemedyTrackingController_findAll",
@@ -9679,14 +9687,15 @@
           }
         },
         "tags": [
-          "remedy-tracking"
+          "remedy-tracking",
+          "admin"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       }
     },
     "/api/v1/remedy-tracking/assignments/{id}": {
@@ -9715,14 +9724,15 @@
           }
         },
         "tags": [
-          "remedy-tracking"
+          "remedy-tracking",
+          "admin"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       },
       "patch": {
         "operationId": "RemedyTrackingController_update",
@@ -9759,14 +9769,15 @@
           }
         },
         "tags": [
-          "remedy-tracking"
+          "remedy-tracking",
+          "admin"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       },
       "delete": {
         "operationId": "RemedyTrackingController_remove",
@@ -9786,14 +9797,15 @@
           }
         },
         "tags": [
-          "remedy-tracking"
+          "remedy-tracking",
+          "admin"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       }
     },
     "/api/v1/remedy-tracking/assignments/{id}/observations": {
@@ -9832,14 +9844,15 @@
           }
         },
         "tags": [
-          "remedy-tracking"
+          "remedy-tracking",
+          "admin"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       },
       "get": {
         "operationId": "RemedyTrackingController_listObservations",
@@ -9869,14 +9882,15 @@
           }
         },
         "tags": [
-          "remedy-tracking"
+          "remedy-tracking",
+          "admin"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       }
     },
     "/api/v1/remedy-tracking/assignments/{id}/observations/{obsId}": {
@@ -9906,14 +9920,15 @@
           }
         },
         "tags": [
-          "remedy-tracking"
+          "remedy-tracking",
+          "admin"
         ],
         "security": [
           {
             "bearer": []
           }
         ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        "description": "\n\n🔒 **Access:** Requires role — ADMIN, SUPER_ADMIN."
       }
     },
     "/api/v1/consultation-reports": {
