@@ -3364,6 +3364,36 @@
         "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
       }
     },
+    "/api/v1/payments/confirm-purchase": {
+      "post": {
+        "operationId": "PaymentController_confirmPurchase",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyPaymentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "payments"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+      }
+    },
     "/api/v1/payments/verify-only": {
       "post": {
         "operationId": "PaymentController_verifyOnly",
@@ -8082,6 +8112,43 @@
         "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
       }
     },
+    "/api/v1/remedies/orders/checkout": {
+      "post": {
+        "operationId": "RemedyController_checkoutCart",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckoutCartDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "remedies"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+      }
+    },
     "/api/v1/remedies/orders/my": {
       "get": {
         "operationId": "RemedyController_myOrders",
@@ -8703,6 +8770,36 @@
                 }
               }
             }
+          }
+        },
+        "tags": [
+          "pujas"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+      }
+    },
+    "/api/v1/pujas/bookings/checkout": {
+      "post": {
+        "operationId": "PujaController_checkoutPuja",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckoutPujaDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
           }
         },
         "tags": [
@@ -13651,6 +13748,78 @@
           "updatedAt"
         ]
       },
+      "CartItemDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "productId",
+          "quantity"
+        ]
+      },
+      "CheckoutCartDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CartItemDto"
+            }
+          },
+          "paymentMethod": {
+            "type": "string",
+            "enum": [
+              "COD",
+              "ONLINE"
+            ]
+          },
+          "expectedTotal": {
+            "type": "number",
+            "description": "The total the customer saw; if it is no longer right nothing is ordered or charged.",
+            "minimum": 0
+          },
+          "customerName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "pincode": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "paymentMethod",
+          "expectedTotal",
+          "customerName",
+          "phone",
+          "address",
+          "city",
+          "state",
+          "pincode"
+        ]
+      },
       "CreateProductDto": {
         "type": "object",
         "properties": {
@@ -14456,6 +14625,84 @@
           "cancelledAt",
           "createdAt",
           "updatedAt"
+        ]
+      },
+      "CheckoutPujaDto": {
+        "type": "object",
+        "properties": {
+          "pujaId": {
+            "type": "string"
+          },
+          "bookingDate": {
+            "type": "string"
+          },
+          "bookingTime": {
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "ONLINE",
+              "OFFLINE"
+            ],
+            "type": "string"
+          },
+          "customerName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "specialInstructions": {
+            "type": "string"
+          },
+          "gotra": {
+            "type": "string"
+          },
+          "nakshatra": {
+            "type": "string"
+          },
+          "memberNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "wantsPrasad": {
+            "type": "boolean"
+          },
+          "prasadAddress": {
+            "type": "string"
+          },
+          "prasadCity": {
+            "type": "string"
+          },
+          "prasadState": {
+            "type": "string"
+          },
+          "prasadPincode": {
+            "type": "string"
+          },
+          "paymentId": {
+            "type": "string"
+          },
+          "razorpayOrderId": {
+            "type": "string"
+          },
+          "expectedTotal": {
+            "type": "number",
+            "description": "The total the customer saw; if it is no longer right nothing is charged.",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "pujaId",
+          "bookingDate",
+          "customerName",
+          "phone",
+          "expectedTotal"
         ]
       },
       "CreatePujaDto": {
