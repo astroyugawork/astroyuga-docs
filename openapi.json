@@ -3397,6 +3397,8 @@
     "/api/v1/payments/verify-only": {
       "post": {
         "operationId": "PaymentController_verifyOnly",
+        "summary": "",
+        "description": "Only says that a signature is genuine, not what was paid for: never hand anything over because of it.\n\n🔒 **Access:** Requires authentication — any signed-in user.",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -3420,8 +3422,7 @@
           {
             "bearer": []
           }
-        ],
-        "description": "\n\n🔒 **Access:** Requires authentication — any signed-in user."
+        ]
       }
     },
     "/api/v1/payments/webhook": {
